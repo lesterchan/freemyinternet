@@ -43,9 +43,34 @@ class FreeMyInternet {
 	/**
 	 * Activation: run the upgrade routine so the version row is stamped.
 	 *
+	 * The network branch matters because the settings live per site. Without it
+	 * a network activation upgrades only whichever site happened to be current,
+	 * and every other site stays unstamped until its own next request runs the
+	 * upgrade.
+	 *
+	 * @param bool $network_wide Whether the plugin is being activated network-wide.
 	 * @return void
 	 */
-	public static function activate() {
+	public static function activate( $network_wide = false ) {
+		if ( is_multisite() && $network_wide ) {
+			// 'number' => 0 lifts WP_Site_Query's default cap of 100, which would otherwise skip every site past the hundredth while reporting success.
+			$site_ids = get_sites(
+				array(
+					'fields' => 'ids',
+					'number' => 0,
+				)
+			);
+
+			foreach ( $site_ids as $site_id ) {
+				switch_to_blog( (int) $site_id );
+				FreeMyInternet_Options::maybe_upgrade();
+				// Inside the loop: switch_to_blog() pushes onto a stack, so restoring once after the loop unwinds it by exactly one.
+				restore_current_blog();
+			}
+
+			return;
+		}
+
 		FreeMyInternet_Options::maybe_upgrade();
 	}
 }
