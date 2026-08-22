@@ -74,7 +74,7 @@ class FreeMyInternet_Settings_Test extends FreeMyInternet_TestCase {
 	public function test_the_setting_is_registered_against_the_group_the_form_posts() {
 		global $wp_registered_settings;
 
-		FreeMyInternet_Settings::register_settings();
+		FreeMyInternet_Settings::register();
 
 		$this->assertArrayHasKey(
 			FreeMyInternet_Options::OPTION,
@@ -107,7 +107,7 @@ class FreeMyInternet_Settings_Test extends FreeMyInternet_TestCase {
 	public function test_every_field_has_a_registered_section_and_a_callback_of_its_own() {
 		global $wp_settings_sections, $wp_settings_fields;
 
-		FreeMyInternet_Settings::register_settings();
+		FreeMyInternet_Settings::register();
 
 		$page     = FreeMyInternet_Settings::PAGE;
 		$sections = array_keys( $wp_settings_sections[ $page ] );
@@ -125,7 +125,7 @@ class FreeMyInternet_Settings_Test extends FreeMyInternet_TestCase {
 	}
 
 	public function test_the_page_renders_the_form_and_every_field() {
-		FreeMyInternet_Settings::register_settings();
+		FreeMyInternet_Settings::register();
 
 		ob_start();
 		FreeMyInternet_Settings::render_page();
@@ -144,7 +144,7 @@ class FreeMyInternet_Settings_Test extends FreeMyInternet_TestCase {
 	}
 
 	public function test_the_page_hand_writes_no_form_table_and_no_inline_styles() {
-		FreeMyInternet_Settings::register_settings();
+		FreeMyInternet_Settings::register();
 
 		ob_start();
 		FreeMyInternet_Settings::render_page();
@@ -234,7 +234,7 @@ class FreeMyInternet_Settings_Test extends FreeMyInternet_TestCase {
 
 		$this->assertTrue( FreeMyInternet_Settings::schedule_has_closed(), 'a window that ended in 2013 has closed.' );
 
-		FreeMyInternet_Settings::register_settings();
+		FreeMyInternet_Settings::register();
 
 		$screen = $this->render_screen_as_wp_admin_does();
 
@@ -256,7 +256,7 @@ class FreeMyInternet_Settings_Test extends FreeMyInternet_TestCase {
 
 		$this->assertFalse( FreeMyInternet_Settings::schedule_has_closed(), 'an unbounded window is open.' );
 
-		FreeMyInternet_Settings::register_settings();
+		FreeMyInternet_Settings::register();
 
 		$this->assertStringNotContainsString(
 			'notice-warning',
@@ -266,7 +266,7 @@ class FreeMyInternet_Settings_Test extends FreeMyInternet_TestCase {
 	}
 
 	public function test_the_saved_notice_is_printed_once_and_not_twice() {
-		FreeMyInternet_Settings::register_settings();
+		FreeMyInternet_Settings::register();
 
 		// What options.php queues after a successful save, and what
 		// options-head.php prints on the way back to the screen.

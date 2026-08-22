@@ -130,7 +130,7 @@ class FreeMyInternet_Options_Test extends FreeMyInternet_TestCase {
 
 	public function test_sanitizing_something_that_is_not_an_array_yields_the_defaults() {
 		$this->assertSame(
-			FreeMyInternet_Options::get_defaults(),
+			FreeMyInternet_Options::defaults(),
 			FreeMyInternet_Options::sanitize( 'nope' ),
 			'a non-array input must sanitize to the defaults.'
 		);

@@ -137,11 +137,11 @@ class FreeMyInternet_Metadata_Test extends Plugin_Metadata_TestCase {
 	public function test_the_overlay_registers_srcless_handles_carrying_inline_code() {
 		$this->register_plugin_assets();
 
-		$this->assertTrue( wp_style_is( FREEMYINTERNET_SLUG, 'registered' ), 'The overlay stylesheet handle is not registered.' );
-		$this->assertTrue( wp_script_is( FREEMYINTERNET_SLUG, 'registered' ), 'The dismissal script handle is not registered.' );
+		$this->assertTrue( wp_style_is( 'freemyinternet', 'registered' ), 'The overlay stylesheet handle is not registered.' );
+		$this->assertTrue( wp_script_is( 'freemyinternet', 'registered' ), 'The dismissal script handle is not registered.' );
 
-		$style  = wp_styles()->registered[ FREEMYINTERNET_SLUG ];
-		$script = wp_scripts()->registered[ FREEMYINTERNET_SLUG ];
+		$style  = wp_styles()->registered['freemyinternet'];
+		$script = wp_scripts()->registered['freemyinternet'];
 
 		$this->assertFalse( $style->src, 'The stylesheet is inlined, so the handle carries no src.' );
 		$this->assertFalse( $script->src, 'The script is inlined, so the handle carries no src.' );

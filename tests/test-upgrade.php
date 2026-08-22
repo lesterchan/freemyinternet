@@ -106,7 +106,7 @@ class FreeMyInternet_Upgrade_Test extends FreeMyInternet_TestCase {
 				'plugin' => '',
 				'db'     => '',
 			),
-			FreeMyInternet_Options::get_versions(),
+			FreeMyInternet_Options::markers(),
 			'an unstamped install must report both markers as empty strings.'
 		);
 	}

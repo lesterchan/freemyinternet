@@ -306,7 +306,7 @@ class FreeMyInternet_Render_Test extends FreeMyInternet_TestCase {
 	public function test_the_styles_are_inlined_and_only_while_the_overlay_is_showing() {
 		FreeMyInternet_Display::enqueue();
 
-		$this->assertFalse( wp_style_is( FREEMYINTERNET_SLUG, 'enqueued' ), 'nothing is enqueued while there is nothing to show.' );
+		$this->assertFalse( wp_style_is( 'freemyinternet', 'enqueued' ), 'nothing is enqueued while there is nothing to show.' );
 
 		FreeMyInternet_Options::update(
 			array(
@@ -318,15 +318,15 @@ class FreeMyInternet_Render_Test extends FreeMyInternet_TestCase {
 
 		FreeMyInternet_Display::enqueue();
 
-		$this->assertTrue( wp_style_is( FREEMYINTERNET_SLUG, 'enqueued' ), 'the stylesheet must be enqueued while a protest is running.' );
-		$this->assertTrue( wp_script_is( FREEMYINTERNET_SLUG, 'enqueued' ), 'the script must be enqueued when there is a button to wire up.' );
+		$this->assertTrue( wp_style_is( 'freemyinternet', 'enqueued' ), 'the stylesheet must be enqueued while a protest is running.' );
+		$this->assertTrue( wp_script_is( 'freemyinternet', 'enqueued' ), 'the script must be enqueued when there is a button to wire up.' );
 
 		$this->assertFalse(
-			wp_styles()->registered[ FREEMYINTERNET_SLUG ]->src,
+			wp_styles()->registered['freemyinternet']->src,
 			'the handle is registered without a src, so nothing is fetched over HTTP.'
 		);
 
-		$inline = wp_styles()->get_data( FREEMYINTERNET_SLUG, 'after' );
+		$inline = wp_styles()->get_data( 'freemyinternet', 'after' );
 
 		$this->assertNotEmpty( $inline, 'the stylesheet must be attached as inline CSS.' );
 		$this->assertStringContainsString( '.freemyinternet', implode( '', (array) $inline ), 'the inline CSS must be the overlay stylesheet.' );
@@ -343,8 +343,8 @@ class FreeMyInternet_Render_Test extends FreeMyInternet_TestCase {
 
 		FreeMyInternet_Display::enqueue();
 
-		$this->assertTrue( wp_style_is( FREEMYINTERNET_SLUG, 'enqueued' ), 'the stylesheet is still needed without a button.' );
-		$this->assertFalse( wp_script_is( FREEMYINTERNET_SLUG, 'enqueued' ), 'no button means no script.' );
+		$this->assertTrue( wp_style_is( 'freemyinternet', 'enqueued' ), 'the stylesheet is still needed without a button.' );
+		$this->assertFalse( wp_script_is( 'freemyinternet', 'enqueued' ), 'no button means no script.' );
 	}
 
 	public function test_the_stylesheet_uses_logical_properties_rather_than_physical_ones() {

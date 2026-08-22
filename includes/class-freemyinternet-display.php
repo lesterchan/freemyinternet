@@ -136,9 +136,9 @@ class FreeMyInternet_Display {
 
 		$options = FreeMyInternet_Options::get();
 
-		wp_register_style( FREEMYINTERNET_SLUG, false, array(), FREEMYINTERNET_VERSION );
-		wp_enqueue_style( FREEMYINTERNET_SLUG );
-		wp_add_inline_style( FREEMYINTERNET_SLUG, self::css() );
+		wp_register_style( 'freemyinternet', false, array(), FREEMYINTERNET_VERSION );
+		wp_enqueue_style( 'freemyinternet' );
+		wp_add_inline_style( 'freemyinternet', self::css() );
 
 		if ( empty( $options['dismissible'] ) ) {
 			return;
@@ -147,9 +147,9 @@ class FreeMyInternet_Display {
 		// 'in_footer' rather than the boolean: the $args array form arrived in WP
 		// 6.3 and the floor is 6.8 (§1.1). The script must run after the markup it
 		// operates on, which wp_footer has already printed.
-		wp_register_script( FREEMYINTERNET_SLUG, false, array(), FREEMYINTERNET_VERSION, array( 'in_footer' => true ) );
-		wp_enqueue_script( FREEMYINTERNET_SLUG );
-		wp_add_inline_script( FREEMYINTERNET_SLUG, self::js() );
+		wp_register_script( 'freemyinternet', false, array(), FREEMYINTERNET_VERSION, array( 'in_footer' => true ) );
+		wp_enqueue_script( 'freemyinternet' );
+		wp_add_inline_script( 'freemyinternet', self::js() );
 	}
 
 	/**
