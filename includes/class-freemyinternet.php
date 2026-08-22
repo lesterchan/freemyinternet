@@ -27,6 +27,10 @@ class FreeMyInternet {
 		// Must be registered at file-load time, which is when this runs.
 		register_activation_hook( FREEMYINTERNET_MAIN_FILE, array( __CLASS__, 'activate' ) );
 
+		// Activation does not fire on a plugin update, which is the single most
+		// common reason a migration never runs.
+		add_action( 'init', array( 'FreeMyInternet_Options', 'maybe_upgrade' ), 5 );
+
 		FreeMyInternet_Display::init();
 
 		if ( is_admin() ) {

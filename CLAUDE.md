@@ -69,19 +69,20 @@ not start one. Do not "helpfully" default it on.
   the screen wants to *say* has to be queued **before** that printer runs, which
   is why the closed-window warning is added on `load-{$hook}` from `add_page()`
   and not while rendering.
-* `maybe_upgrade()` runs on activation **and on every admin load**, because
-  activation hooks do not fire on plugin update — the usual reason a migration
-  never runs.
+* `maybe_upgrade()` runs on activation **and early on every request**, from
+  `init` at priority 5, because activation hooks do not fire on plugin update —
+  the usual reason a migration never runs.
 
 ## Migrations, and why they are tested through a browser
 
-The admin path carries machinery WP-CLI does not, and `tests/e2e/upgrade.spec.js`
-exists for that difference:
+A real request carries machinery a bare function call does not, and
+`tests/e2e/upgrade.spec.js` exists for that difference:
 
-* **On the admin path `register_setting()` has already run**, so the sanitize
-  callback is attached to the settings row and every write the migration makes
-  goes through it. **A migration test that never registers the setting is
-  testing WP-CLI**, not the path real sites take.
+* **The upgrade runs before `register_setting()`**: `init` precedes
+  `admin_init`, so no sanitize callback or registered default is attached to
+  the row while the migration writes it, and the migration sanitises for
+  itself. Only a browser request exercises that ordering; a test calling
+  `maybe_upgrade()` by hand chooses its own.
 * **Read the row raw when the question is "was it written".** The options
   accessor merges the defaults over whatever is stored, so it answers
   identically for a row holding the defaults and for no row at all — which is

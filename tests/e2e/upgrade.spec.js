@@ -9,10 +9,10 @@
  *
  * The migration runs from two entry points and they are genuinely different.
  * Reactivating fires the activation hook; updating through the Plugins screen
- * never does, and leaves `admin_init` to run `maybe_upgrade()` on its own --
- * which is the usual reason a migration silently never runs at all. Both are
- * exercised here, and the browser is what makes the second one real: nothing but
- * an actual admin request fires `admin_init`.
+ * never does, and leaves `init` (priority 5) to run `maybe_upgrade()` on its
+ * own -- activation not firing on an update is the usual reason a migration
+ * silently never runs at all. Both are exercised here, and the browser is what
+ * makes the second one real: nothing but an actual request fires `init`.
  *
  * Fixtures are written straight into the option rows, because the shape being
  * tested is one the current code cannot produce. That is the point of them.
@@ -129,7 +129,7 @@ test.describe( 'The upgrade from a pre-1.0.0 install', () => {
 
 		// No reactivation anywhere in this test: this is the update-through-the-
 		// Plugins-screen path, where the activation hook never fires and the
-		// admin_init callback is the only thing that runs. Any admin page will
+		// init callback is the only thing that runs. Any admin page will
 		// do -- the migration is not the settings screen's own doing.
 		await page.goto( '/wp-admin/index.php' );
 		await expect( page.locator( '#wpadminbar' ) ).toBeVisible();
@@ -213,7 +213,7 @@ test.describe( 'The upgrade from a pre-1.0.0 install', () => {
 
 		// The other entry point. deactivate/activate is what an owner does to
 		// "fix" a plugin, and it is the only path that fires the activation
-		// hook -- so it has to reach the same migration the admin_init callback
+		// hook -- so it has to reach the same migration the init callback
 		// does, from the same starting rows.
 		setRows( { legacy: legacyRow( heading ) } );
 
@@ -264,7 +264,7 @@ test.describe( 'The upgrade from a pre-1.0.0 install', () => {
 		await page.goto( '/wp-admin/index.php' );
 		await expect( page.locator( '#wpadminbar' ) ).toBeVisible();
 
-		// And the admin_init pass after it is a bystander too, which is the
+		// And the init pass after it is a bystander too, which is the
 		// combination a real update actually produces.
 		expect( getRows() ).toEqual( once );
 	} );
