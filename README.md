@@ -4,7 +4,7 @@ Donate link: https://lesterchan.net/site/donation/
 Tags: protest, blackout, banner, notice, censorship  
 Requires at least: 6.8  
 Tested up to: 7.1  
-Stable tag: 1.0.0  
+Stable tag: 1.0.1  
 Requires PHP: 8.2  
 License: GPLv2 or later  
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -85,6 +85,9 @@ Only if you tick **Let visitors dismiss it**. The dismissal is remembered in the
 3. The same notice as a top banner, which leaves the site readable
 
 ## Changelog
+
+### 1.0.1
+* FIXED: Network-activating the plugin set up only the site the click happened on; every other site on the network waited for somebody to open its wp-admin before the settings row existed. Activation now walks every site on the network
 
 ### 1.0.0
 * BREAKING: Requires WordPress 6.8 and PHP 8.2.

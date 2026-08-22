@@ -3,7 +3,7 @@
  * Plugin Name: FreeMyInternet
  * Plugin URI: https://lesterchan.net/portfolio/programming/php/
  * Description: Display a site-wide protest banner or full-screen blackout overlay, with an optional start and end date.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 6.8
  * Requires PHP: 8.2
  * Author: Lester 'GaMerZ' Chan
@@ -36,7 +36,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FREEMYINTERNET_VERSION', '1.0.0' );
+define( 'FREEMYINTERNET_VERSION', '1.0.1' );
 define( 'FREEMYINTERNET_DB_VERSION', '1' );
 define( 'FREEMYINTERNET_SLUG', 'freemyinternet' );
 define( 'FREEMYINTERNET_MAIN_FILE', __FILE__ );

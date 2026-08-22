@@ -21,7 +21,7 @@ class FreeMyInternet_Metadata_Test extends Plugin_Metadata_TestCase {
 	 * @return string
 	 */
 	protected function expected_version() {
-		return '1.0.0';
+		return '1.0.1';
 	}
 
 	/**
