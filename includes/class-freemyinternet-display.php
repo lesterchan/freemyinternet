@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
 class FreeMyInternet_Display {
 
 	/**
-	 * Hook the front end into WordPress.
+	 * Hook registration.
 	 *
 	 * @return void
 	 */

@@ -59,7 +59,7 @@ class FreeMyInternet_Settings {
 	const SECTION_SCHEDULE = 'freemyinternet_schedule';
 
 	/**
-	 * Hook the admin screen into WordPress.
+	 * Hook registration.
 	 *
 	 * @return void
 	 */
@@ -78,7 +78,7 @@ class FreeMyInternet_Settings {
 	 */
 	public static function capability( $context = 'settings' ) {
 		/**
-		 * Filters the capability required to manage the plugin.
+		 * Filters the capability required to reach a FreeMyInternet screen.
 		 *
 		 * @since 1.0.0
 		 *
