@@ -28,6 +28,7 @@ const {
 	ensurePluginActive,
 	openSettings,
 	pluginVersion,
+	rowEval,
 	uniqueText,
 	wpEval,
 } = require( './helpers.js' );
@@ -50,7 +51,7 @@ function setRows( { legacy = false, options = false, versions = false } ) {
 		'utf8',
 	).toString( 'base64' );
 
-	wpEval(
+	rowEval(
 		`$rows = json_decode( base64_decode( '${ data }' ), true );
 		foreach ( array( 'legacy' => '${ LEGACY_OPTION }', 'options' => '${ OPTION }', 'versions' => '${ VERSION_OPTION }' ) as $key => $name ) {
 			if ( false === $rows[ $key ] ) {
@@ -70,7 +71,7 @@ function setRows( { legacy = false, options = false, versions = false } ) {
  */
 function getRows() {
 	return JSON.parse(
-		wpEval(
+		rowEval(
 			`echo '<<<' . wp_json_encode(
 				array(
 					'legacy'   => get_option( '${ LEGACY_OPTION }' ),
